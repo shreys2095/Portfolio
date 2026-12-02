@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
         from: FROM,
         to: [TO],
         reply_to: email,
-        subject: `Portfolio message from ${safeName}`,
+        subject: `[Portfolio] New message from ${safeName}`,
         text: `Name: ${safeName}\nEmail: ${email}\n\n${message}`,
       }),
     });
