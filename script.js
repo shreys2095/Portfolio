@@ -354,17 +354,26 @@ new IntersectionObserver(
 ).observe($("pcg"));
 
 /* ---------- 5. Contact ----------
-   No backend is wired up yet (hosting + email-delivery decision is still
-   pending), so this only validates and shows the "sent" confirmation —
-   swap the submit handler for a real POST once that's decided. */
+   Posts to the Vercel function at /api/contact, which emails me through Resend.
+   The "sent" stamp only appears once the server confirms delivery. */
 (() => {
   const R = [
     ["fn", "efn", (v) => (v.trim() ? "" : "Enter your name")],
     ["fe", "efe", (v) => (/^\S+@\S+\.\S+$/.test(v.trim()) ? "" : "Enter a valid email")],
     ["fm", "efm", (v) => (v.trim().length >= 5 ? "" : "Write a short message")],
   ];
-  R.forEach(([i, e]) => $(i).addEventListener("input", () => ($(e).textContent = "")));
-  $("form").addEventListener("submit", (ev) => {
+  const form = $("form"),
+    btn = $("sendBtn"),
+    lbl = $("sendLbl"),
+    formErr = $("eform");
+  const FALLBACK = "Couldn't send. Please email shreyasunil926@gmail.com";
+  R.forEach(([i, e]) =>
+    $(i).addEventListener("input", () => {
+      $(e).textContent = "";
+      formErr.textContent = "";
+    })
+  );
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     let ok = true;
     R.forEach(([i, e, t]) => {
@@ -373,9 +382,25 @@ new IntersectionObserver(
       if (m) ok = false;
     });
     if (!ok) return;
-    $("form").style.opacity = 0.25;
-    $("form").style.pointerEvents = "none";
-    $("sent").classList.add("on");
+
+    btn.disabled = true;
+    lbl.textContent = "Sending…";
+    formErr.textContent = "";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: $("fn").value, email: $("fe").value, message: $("fm").value, company: $("fc").value }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Send failed");
+      form.style.opacity = 0.25;
+      form.style.pointerEvents = "none";
+      $("sent").classList.add("on");
+    } catch (err) {
+      formErr.textContent = FALLBACK;
+      btn.disabled = false;
+      lbl.textContent = "Board and send";
+    }
   });
 })();
 

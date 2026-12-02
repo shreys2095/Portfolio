@@ -1209,6 +1209,20 @@ a {
   filter: brightness(1.08);
 }
 
+.send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* honeypot: hidden from people, still filled in by spam bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .ql {
   display: flex;
   align-items: center;

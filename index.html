@@ -197,8 +197,12 @@
                   <textarea id="fm" placeholder="We're hiring for a software engineer role and would love to chat."></textarea>
                   <p class="ferr" id="efm"></p>
                 </div>
-                <div style="display: flex; justify-content: flex-end; margin-top: 12px">
-                  <button class="send" type="submit"><svg class="icon"><use href="#i-send" /></svg>Board and send</button>
+                <div class="hp" aria-hidden="true">
+                  <label for="fc">Company</label><input id="fc" name="company" tabindex="-1" autocomplete="off" />
+                </div>
+                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 12px">
+                  <p class="ferr" id="eform" role="alert" style="margin: 0"></p>
+                  <button class="send" id="sendBtn" type="submit"><svg class="icon"><use href="#i-send" /></svg><span id="sendLbl">Board and send</span></button>
                 </div>
               </form>
               <div class="sent" id="sent">Message sent<br /><span style="font-size: 13px; font-weight: 500">I'll get back to you soon</span></div>
