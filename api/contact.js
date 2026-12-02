@@ -76,7 +76,13 @@ function esc(s) {
 
 /* Email clients ignore <style> blocks and modern CSS, so this uses tables and inline styles. */
 function emailHtml({ name, email, message, sentAt }) {
-  const reply = `mailto:${esc(email)}?subject=${encodeURIComponent("Re: Your message to Shreya")}`;
+  /* The Reply button opens a pre-filled draft: a professional, role-neutral subject, a greeting, and their message quoted. */
+  const firstName = name.split(" ")[0];
+  const quoted = (message.length > 500 ? message.slice(0, 500) + "…" : message).replace(/^/gm, "> ");
+  const replySubject = "Following up on your message – Shreya Sunil";
+  const replyBody = `Hi ${firstName},\n\nThanks for reaching out through my portfolio.\n\n\n\nBest,\nShreya Sunil\nhttps://shreya-sunil.vercel.app\n\nOn ${sentAt}, ${name} wrote:\n${quoted}`;
+  const enc = (s) => encodeURIComponent(s).replace(/'/g, "%27");
+  const reply = `mailto:${esc(email)}?subject=${enc(replySubject)}&amp;body=${enc(replyBody)}`;
   const row = (label, value) => `
           <tr>
             <td style="padding:6px 0;width:80px;font:600 11px/1.4 Menlo,Consolas,monospace;letter-spacing:.08em;color:#7a2036;text-transform:uppercase;vertical-align:top">${label}</td>
