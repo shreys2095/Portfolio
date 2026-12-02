@@ -88,7 +88,7 @@ function emailHtml({ name, email, message, sentAt }) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #ead7cf;border-radius:14px;overflow:hidden">
     <tr>
       <td style="background:#7a2036;padding:16px 24px;font:600 12px/1.4 Menlo,Consolas,monospace;letter-spacing:.12em;color:#fbf3ea">
-        &#9992;&nbsp; NEW MESSAGE &middot; SHREYA-SUNIL.VERCEL.APP
+        &#9992;&nbsp; NEW MESSAGE &middot; <a href="https://shreya-sunil.vercel.app" style="color:#fbf3ea;text-decoration:none">SHREYA-SUNIL.VERCEL.APP</a>
       </td>
     </tr>
     <tr>
