@@ -18,17 +18,6 @@
   --space-lg: clamp(2.5rem, 1.8rem + 2.6vw, 4.2rem);
   --space-xl: clamp(3.5rem, 2.6rem + 3.6vw, 6.5rem);
 
-  /* ---- shared illustration system ----
-     Every hand-drawn shape (plane, pins, route) uses these same
-     tokens so they read as one consistent set, not ad-hoc drawings. */
-  --illo-stroke: 2px;
-  --illo-radius-sm: 4px;
-  --illo-radius-md: 8px;
-  --illo-radius-lg: 16px;
-  --illo-shadow: 0 6px 14px rgba(122, 32, 54, 0.18);
-  --illo-line: var(--primary);
-  --illo-fill-soft: rgba(122, 32, 54, 0.08);
-
   /* ---- roles borrowed from the journey/passport/postcard system,
      all derived from the palette above (no new hues introduced) ---- */
   --soft: #f6ece0;
@@ -36,7 +25,7 @@
   --line: var(--border);
   --line2: rgba(122, 32, 54, 0.22);
   --line3: rgba(122, 32, 54, 0.32);
-  --tint: var(--illo-fill-soft);
+  --tint: rgba(122, 32, 54, 0.08);
   --tint2: rgba(122, 32, 54, 0.22);
   --deep: var(--primary);
   --pin-off: rgba(46, 36, 48, 0.28);
@@ -480,11 +469,6 @@ a {
   background: #f8ecdc;
 }
 
-.journey-pin.is-static {
-  height: auto;
-  padding: var(--space-xl) clamp(20px, 6vw, 64px);
-}
-
 .stage {
   position: sticky;
   top: 0;
@@ -890,18 +874,6 @@ a {
   align-items: center;
   gap: 6px;
   transition: opacity 0.4s;
-}
-
-.journey-fallback {
-  padding: var(--space-xl) clamp(20px, 6vw, 64px);
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.journey-fallback ol {
-  padding-left: 1.2em;
-  line-height: 1.7;
-  color: var(--ink);
 }
 
 @media (max-width: 640px) {

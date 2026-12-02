@@ -162,8 +162,8 @@ const PROJECTS = [
     desc: "Built AWS monitoring across EC2, IAM, S3, and CloudWatch, pulling logs via AWS APIs.",
     skills: ["AWS EC2", "CloudWatch", "IAM", "S3"],
     proof: [
-      { text: "iOS demo", icon: "i-link", url: "https://youtu.be/s0DGB0sUEqc?is=1J8yQNkFQD7zqwSl" },
-      { text: "Android demo", icon: "i-link", url: "https://youtu.be/VRK2WT-yNJ8?is=RT3XID6WbpQft5OA" },
+      { text: "iOS demo", icon: "i-link", url: "https://youtu.be/s0DGB0sUEqc" },
+      { text: "Android demo", icon: "i-link", url: "https://youtu.be/VRK2WT-yNJ8" },
     ],
   },
   {
@@ -180,7 +180,7 @@ const PROJECTS = [
     name: "Phantom",
     type: "Full-Stack Dashboard",
     hook: "Business analytics, answered in plain English.",
-    letter: "D",
+    letter: "P",
     colors: ["#EFD6DE", "#7A2036", "#FBF0F3"],
     desc: "Optimized PostgreSQL schemas and built a GenAI assistant for sales and inventory questions.",
     skills: ["React", "Node.js", "PostgreSQL", "AWS"],
