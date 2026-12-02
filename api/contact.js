@@ -35,6 +35,11 @@ module.exports = async (req, res) => {
   }
 
   const safeName = name.replace(/[\r\n]+/g, " ");
+  const sentAt = new Date().toLocaleString("en-US", {
+    timeZone: "America/Phoenix",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 
   try {
     const r = await fetch("https://api.resend.com/emails", {
@@ -48,7 +53,8 @@ module.exports = async (req, res) => {
         to: [TO],
         reply_to: email,
         subject: `[Portfolio] New message from ${safeName}`,
-        text: `Name: ${safeName}\nEmail: ${email}\n\n${message}`,
+        text: `Name: ${safeName}\nEmail: ${email}\nSent: ${sentAt} (Arizona)\n\n${message}`,
+        html: emailHtml({ name: safeName, email, message, sentAt }),
       }),
     });
 
@@ -62,6 +68,51 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: "Could not send right now" });
   }
 };
+
+/* Visitor input is escaped before it goes into the HTML, so nothing they type can change the email's markup. */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/* Email clients ignore <style> blocks and modern CSS, so this uses tables and inline styles. */
+function emailHtml({ name, email, message, sentAt }) {
+  const reply = `mailto:${esc(email)}?subject=${encodeURIComponent("Re: Your message to Shreya")}`;
+  const row = (label, value) => `
+          <tr>
+            <td style="padding:6px 0;width:80px;font:600 11px/1.4 Menlo,Consolas,monospace;letter-spacing:.08em;color:#7a2036;text-transform:uppercase;vertical-align:top">${label}</td>
+            <td style="padding:6px 0;font:15px/1.5 Arial,Helvetica,sans-serif;color:#2e2430">${value}</td>
+          </tr>`;
+
+  return `<!doctype html>
+<html><body style="margin:0;padding:24px 12px;background:#fbf3ea">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #ead7cf;border-radius:14px;overflow:hidden">
+    <tr>
+      <td style="background:#7a2036;padding:16px 24px;font:600 12px/1.4 Menlo,Consolas,monospace;letter-spacing:.12em;color:#fbf3ea">
+        &#9992;&nbsp; NEW MESSAGE &middot; SHREYA-SUNIL.VERCEL.APP
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:20px 24px 4px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("From", esc(name))}${row(
+          "Email",
+          `<a href="mailto:${esc(email)}" style="color:#7a2036">${esc(email)}</a>`
+        )}${row("Sent", `${esc(sentAt)} (Arizona)`)}
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:12px 24px">
+        <div style="background:#fbf3ea;border-left:3px solid #7a2036;border-radius:6px;padding:14px 16px;font:15px/1.6 Georgia,serif;color:#2e2430">${esc(message).replace(/\r?\n/g, "<br>")}</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 24px 24px">
+        <a href="${reply}" style="display:inline-block;background:#7a2036;color:#fbf3ea;text-decoration:none;font:600 14px/1 Arial,Helvetica,sans-serif;padding:12px 20px;border-radius:9px">Reply to ${esc(name)}</a>
+      </td>
+    </tr>
+  </table>
+</body></html>`;
+}
 
 function safeParse(s) {
   try {
