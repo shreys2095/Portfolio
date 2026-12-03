@@ -7,7 +7,7 @@ if (yearEl) {
    CONTENT. Edit these lists; no need to touch the code below.
    ========================================================= */
 const BIO =
-  "I'm a software engineer with almost two years of professional experience at TCS and a master's in Software Engineering from ASU. I've moved from reports to screens to the systems underneath, and each move taught me something the last one couldn't. What I enjoy most is making things work, whether that's a feature people rely on or a system that has to stay safe.";
+  "I'm a software engineer with two years of experience at TCS and a master's in Software Engineering from ASU. Today I build AI voice agents at Allyzent. I've moved from reports to screens to the systems underneath, and each move taught me something the last one couldn't. What I enjoy most is making things work, whether that's a feature people rely on or a system that has to stay safe.";
 
 const SECTIONS = [
   { name: "Frontend Development", skills: ["JavaScript", "HTML", "CSS", "Responsive Design", "DOM Fundamentals"] },
@@ -24,12 +24,12 @@ const STOPS = [
     label: "Bachelor's",
     x: 70,
     y: 350,
-    org: "",
+    org: "Savitribai Phule Pune University, Pune, India",
     roles: [
       {
-        role: "Bachelor's Degree",
-        when: "",
-        desc: "Where the journey began — details coming soon.",
+        role: "B.E. Computer Engineering, Honors in Data Science",
+        when: "2018 – 2022",
+        desc: "I studied computer engineering with honors in data science, and finished by co-authoring a published paper on route optimization using genetic algorithms and machine learning.",
         skills: ["HTML", "CSS", "JavaScript", "Responsive Design", "DOM Fundamentals", "Java", "Python", "AWS (EC2, S3, CloudWatch, IAM)", "Taiga"],
       },
     ],
@@ -70,14 +70,14 @@ const STOPS = [
     roles: [
       {
         role: "Assistant System Engineer",
-        when: "2021 – 2022",
-        desc: "Built chatbot workflows with Dialogflow CX and Python.",
+        when: "Aug 2022 – 2023",
+        desc: "At TCS I started in conversational AI, building a Dialogflow CX retail chatbot that took 40% of routine queries off the support team, alongside a Document AI extraction pipeline reaching 85% accuracy.",
         skills: ["GCP (BigQuery, Dialogflow CX, Document AI)"],
       },
       {
-        role: "System Administrator",
-        when: "2022 – 2024",
-        desc: "Led a GA4 migration across 100+ properties, improving data accuracy by 30%.",
+        role: "System Engineer",
+        when: "2023 – Jul 2024",
+        desc: "I moved into analytics engineering and led the migration of 100+ client properties to GA4. Standardizing event tracking across them improved KPI reporting accuracy by 30%.",
         skills: [
           "Google Analytics (GA4)",
           "Google Tag Manager",
@@ -106,8 +106,8 @@ const STOPS = [
     roles: [
       {
         role: "M.S. Software Engineering",
-        when: "2025 – Present",
-        desc: "Moved to the US to deepen my engineering skills.",
+        when: "Aug 2024 – May 2026",
+        desc: "I moved to the US for a master's in Software Engineering, finishing with a capstone that monitored live AWS infrastructure across EC2, S3 and IAM.",
         skills: [],
       },
     ],
@@ -120,9 +120,9 @@ const STOPS = [
     roles: [
       {
         role: "Software Engineer",
-        when: "Now",
-        desc: "Current role — details coming soon.",
-        skills: [],
+        when: "July 2026 – Present",
+        desc: "At Allyzent I work across the full stack of an AI voice-agent platform used by US healthcare practices: the agents themselves, the console teams use to manage them, and the security and infrastructure underneath. I also lead engineering on a pre-launch AI fintech product and contribute to an AI marketing platform in beta.",
+        skills: ["AI Voice Agents", "RAG (Pinecone)", "Prompt Engineering", "Claude Code", "Python", "FastAPI", "React", "Node.js", "PostgreSQL", "AWS", "Twilio", "LiveKit", "RPA + OCR"],
       },
     ],
   },
@@ -167,23 +167,23 @@ const PROJECTS = [
     ],
   },
   {
-    name: "Parking System App",
+    name: "Smart Parking App",
     type: "Mobile Application",
     hook: "Find and manage parking, simply.",
     letter: "P",
     colors: ["#F6E9DD", "#7A2036", "#FBF3EA"],
-    desc: "Built a Flutter parking app with UI screens designed in Canva.",
-    skills: ["Flutter", "Canva", "Mobile UX"],
+    desc: "Built a mobile app with live parking-slot availability and route guidance, backed by a Node.js and PostgreSQL API.",
+    skills: ["React Native", "Node.js", "PostgreSQL"],
     proof: [],
   },
   {
     name: "Phantom",
-    type: "Full-Stack Dashboard",
-    hook: "Business analytics, answered in plain English.",
+    type: "AI Analytics Dashboard",
+    hook: "Business intelligence, made conversational.",
     letter: "P",
     colors: ["#EFD6DE", "#7A2036", "#FBF0F3"],
-    desc: "Optimized PostgreSQL schemas and built a GenAI assistant for sales and inventory questions.",
-    skills: ["React", "Node.js", "PostgreSQL", "AWS"],
+    desc: "Designed and built an analytics platform that turns raw order data into revenue, product and customer insights, with a conversational assistant powered by a locally hosted LLM that keeps answers accurate and business data private.",
+    skills: ["LLM Integration", "React", "Node.js", "PostgreSQL", "Prompt Engineering", "Data Visualization"],
     proof: [],
   },
 ];
